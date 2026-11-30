@@ -28,6 +28,7 @@ export class FetchPerson extends StandardLinkedApiOperation {
 			description: "Select the additional data to include with the person's profile",
 			options: [
 				{ name: 'Comments', value: 'comments' },
+				{ name: 'Contact Info', value: 'contactInfo' },
 				{ name: 'Education', value: 'education' },
 				{ name: 'Experience', value: 'experience' },
 				{ name: 'Languages', value: 'languages' },
@@ -70,6 +71,7 @@ export class FetchPerson extends StandardLinkedApiOperation {
 		const retrieveEducation = dataToRetrieve.includes('education');
 		const retrieveSkills = dataToRetrieve.includes('skills');
 		const retrieveLanguages = dataToRetrieve.includes('languages');
+		const retrieveContactInfo = dataToRetrieve.includes('contactInfo');
 		const retrievePosts = dataToRetrieve.includes('posts');
 		const retrieveComments = dataToRetrieve.includes('comments');
 		const retrieveReactions = dataToRetrieve.includes('reactions');
@@ -80,6 +82,7 @@ export class FetchPerson extends StandardLinkedApiOperation {
 			retrieveEducation,
 			retrieveSkills,
 			retrieveLanguages,
+			retrieveContactInfo,
 			retrievePosts,
 			retrieveComments,
 			retrieveReactions,

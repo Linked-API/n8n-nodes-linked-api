@@ -9,6 +9,8 @@ export * from './FetchCompany';
 export * from './FetchPerson';
 export * from './FetchPost';
 export * from './FetchJob';
+export * from './FindPersonByEmail';
+export * from './FindPersonEmail';
 export * from './ManageConversation';
 export * from './NvFetchCompany';
 export * from './RcSearchPeople';

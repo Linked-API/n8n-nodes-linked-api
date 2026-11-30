@@ -15,6 +15,8 @@ export const AVAILABLE_ACTION = {
 	fetchPerson: 'fetchPerson',
 	fetchPost: 'fetchPost',
 	fetchJob: 'fetchJob',
+	findPersonEmail: 'findPersonEmail',
+	findPersonByEmail: 'findPersonByEmail',
 	reactToPost: 'reactToPost',
 	removeConnection: 'removeConnection',
 	retrieveConnections: 'retrieveConnections',
@@ -177,6 +179,20 @@ export const availableStandardOperations: INodeProperties = {
 			value: AVAILABLE_ACTION.fetchJob,
 			description: 'Fetch detailed information about a LinkedIn job',
 			action: 'Fetch job',
+		},
+		{
+			name: 'Find Person Email',
+			value: AVAILABLE_ACTION.findPersonEmail,
+			description:
+				"Find a person's email from their Contact info or an email-finding provider (paid with enrichment credits)",
+			action: 'Find person email',
+		},
+		{
+			name: 'Find Person by Email',
+			value: AVAILABLE_ACTION.findPersonByEmail,
+			description:
+				'Find the LinkedIn profile behind an email address (10 enrichment credits when found)',
+			action: 'Find person by email',
 		},
 		{
 			name: 'React to Post',
