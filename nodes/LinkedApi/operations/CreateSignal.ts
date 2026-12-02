@@ -16,6 +16,22 @@ interface TActorEntry {
 	id?: string;
 }
 
+interface TJobCriteria {
+	companies?: string;
+	easyApply?: boolean;
+	employmentTypes?: Array<string>;
+	experienceLevels?: Array<string>;
+	fairChanceEmployer?: boolean;
+	hasVerifications?: boolean;
+	inYourNetwork?: boolean;
+	industries?: string;
+	jobFunctions?: string;
+	keywords?: string;
+	remote?: boolean;
+	under10Applicants?: boolean;
+	workplaceTypes?: Array<string>;
+}
+
 interface TSignalFilter {
 	contentType?: string;
 	postedBy?: Array<string>;
@@ -77,6 +93,33 @@ export class CreateSignal extends LinkedApiOperation {
 			type: ['postSearch'],
 		}),
 		{
+			displayName: 'Search Term',
+			name: 'jobTerm',
+			type: 'string',
+			default: '',
+			placeholder: 'backend engineer',
+			displayOptions: { show: { ...this.show, type: ['jobSearch'] } },
+			description:
+				'Keyword or phrase to search jobs for. Give a search term, a classic search filter or AI search preferences.',
+		},
+		{
+			displayName: 'Location',
+			name: 'jobLocation',
+			type: 'string',
+			default: '',
+			placeholder: 'United States',
+			displayOptions: { show: { ...this.show, type: ['jobSearch'] } },
+			description: 'Where the jobs are, as a free-form location',
+		},
+		createParameterWithDisplayOptions(SIGNAL_PARAMETERS.jobFilter, {
+			...this.show,
+			type: ['jobSearch'],
+		}),
+		createParameterWithDisplayOptions(SIGNAL_PARAMETERS.jobPreferences, {
+			...this.show,
+			type: ['jobSearch'],
+		}),
+		{
 			displayName: 'List ID',
 			name: 'listId',
 			type: 'string',
@@ -117,6 +160,29 @@ export class CreateSignal extends LinkedApiOperation {
 					body.postUrl = this.stringParameter(context, 'postUrl');
 				}
 				break;
+			case 'jobSearch': {
+				const term = this.stringParameter(context, 'jobTerm');
+				const location = this.stringParameter(context, 'jobLocation');
+				const filter = buildJobCriteria(
+					context.getNodeParameter('jobFilter', this.itemIndex, {}) as TJobCriteria,
+				);
+				const preferences = buildJobCriteria(
+					context.getNodeParameter('jobPreferences', this.itemIndex, {}) as TJobCriteria,
+				);
+				if (term) {
+					body.term = term;
+				}
+				if (location) {
+					body.location = location;
+				}
+				if (Object.keys(filter).length) {
+					body.filter = filter;
+				}
+				if (Object.keys(preferences).length) {
+					body.preferences = preferences;
+				}
+				break;
+			}
 			case 'postSearch': {
 				body.term = context.getNodeParameter('term', this.itemIndex, []);
 				const input = context.getNodeParameter('filter', this.itemIndex, {}) as TSignalFilter;
@@ -151,4 +217,26 @@ export class CreateSignal extends LinkedApiOperation {
 		}
 		return body;
 	}
+}
+
+function buildJobCriteria(input: TJobCriteria): Record<string, unknown> {
+	const criteria: Record<string, unknown> = {};
+	for (const [key, value] of Object.entries(input)) {
+		if (typeof value === 'string') {
+			const list = value
+				.split(';')
+				.map((item) => item.trim())
+				.filter((item) => item);
+			if (list.length) {
+				criteria[key] = list;
+			}
+		} else if (Array.isArray(value)) {
+			if (value.length) {
+				criteria[key] = value;
+			}
+		} else if (value === true) {
+			criteria[key] = true;
+		}
+	}
+	return criteria;
 }
