@@ -52,19 +52,19 @@ export class NvFetchCompany extends SalesNavigatorLinkedApiOperation {
 					description: 'First name of employee',
 				},
 				{
+					displayName: 'Industries',
+					name: 'industries',
+					type: 'string',
+					default: '',
+					placeholder: 'Software Development; Marketing',
+					description: 'Employee industries (separate with semicolons)',
+				},
+				{
 					displayName: 'Last Name',
 					name: 'lastName',
 					type: 'string',
 					default: '',
 					description: 'Last name of employee',
-				},
-				{
-					displayName: 'Positions',
-					name: 'positions',
-					type: 'string',
-					default: '',
-					placeholder: 'engineer; manager',
-					description: 'Job position names (separate with semicolons)',
 				},
 				{
 					displayName: 'Locations',
@@ -75,12 +75,12 @@ export class NvFetchCompany extends SalesNavigatorLinkedApiOperation {
 					description: 'Employee locations (separate with semicolons)',
 				},
 				{
-					displayName: 'Industries',
-					name: 'industries',
+					displayName: 'Positions',
+					name: 'positions',
 					type: 'string',
 					default: '',
-					placeholder: 'Software Development; Marketing',
-					description: 'Employee industries (separate with semicolons)',
+					placeholder: 'engineer; manager',
+					description: 'Job position names (separate with semicolons)',
 				},
 				{
 					displayName: 'Schools',
@@ -96,11 +96,11 @@ export class NvFetchCompany extends SalesNavigatorLinkedApiOperation {
 					type: 'multiOptions',
 					default: [],
 					options: [
-						{ name: 'Less than 1 year', value: 'lessThanOne' },
-						{ name: '1 to 2 years', value: 'oneToTwo' },
-						{ name: '3 to 5 years', value: 'threeToFive' },
-						{ name: '6 to 10 years', value: 'sixToTen' },
-						{ name: 'More than 10 years', value: 'moreThanTen' },
+						{ name: '1 to 2 Years', value: 'oneToTwo' },
+						{ name: '3 to 5 Years', value: 'threeToFive' },
+						{ name: '6 to 10 Years', value: 'sixToTen' },
+						{ name: 'Less than 1 Year', value: 'lessThanOne' },
+						{ name: 'More than 10 Years', value: 'moreThanTen' },
 					],
 					description: 'Years of professional experience ranges',
 				},
@@ -135,7 +135,11 @@ export class NvFetchCompany extends SalesNavigatorLinkedApiOperation {
 		};
 
 		if (retrieveEmployees) {
-			const additionalFields = context.getNodeParameter('additionalEmployeeFields', this.itemIndex, {}) as {
+			const additionalFields = context.getNodeParameter(
+				'additionalEmployeeFields',
+				this.itemIndex,
+				{},
+			) as {
 				firstName?: string;
 				lastName?: string;
 				positions?: string;

@@ -36,7 +36,7 @@ export class RcRetrieveProjectCandidates extends RecruiterLiteLinkedApiOperation
 			displayName: 'Limit',
 			name: 'limit',
 			type: 'number',
-			default: 25,
+			default: 50,
 			description: 'Max number of results to return',
 			typeOptions: { numberPrecision: 0 },
 			displayOptions: {

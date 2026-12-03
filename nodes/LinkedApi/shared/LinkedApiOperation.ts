@@ -1,4 +1,4 @@
-import { IExecuteFunctions, IHttpRequestMethods, NodeApiError } from 'n8n-workflow';
+import { IExecuteFunctions, IHttpRequestMethods, JsonObject, NodeApiError } from 'n8n-workflow';
 
 import { INodeProperties, IDisplayOptions } from 'n8n-workflow';
 import { TGroup } from './AvailableGroups';
@@ -33,12 +33,16 @@ export abstract class LinkedApiOperation {
 				json: true,
 			});
 		} catch (error: any) {
-			const criticalError = error.response?.data?.criticalError;
+			// n8n has already turned the HTTP error into a NodeApiError and keeps the response body in
+			// context.data; a NodeApiError passed back to its constructor is returned unchanged.
+			const responseData = error.context?.data ?? error.response?.data;
+			const criticalError = responseData?.criticalError;
 			if (criticalError) {
 				const type = criticalError.type || 'LinkedApiError';
 				const message = criticalError.message || JSON.stringify(criticalError);
-				throw new NodeApiError(context.getNode(), error, {
+				throw new NodeApiError(context.getNode(), responseData as JsonObject, {
 					message: `${type}: ${message}`,
+					httpCode: error.httpCode ?? error.response?.status?.toString(),
 					itemIndex: this.itemIndex,
 				});
 			}

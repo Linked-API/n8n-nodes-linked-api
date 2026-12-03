@@ -13,7 +13,7 @@ export class RetrieveFeed extends StandardLinkedApiOperation {
 			typeOptions: {
 				minValue: 1,
 			},
-			default: 20,
+			default: 50,
 			description: 'Max number of results to return',
 			displayOptions: {
 				show: this.show,

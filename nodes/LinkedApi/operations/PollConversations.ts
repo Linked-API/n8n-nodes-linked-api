@@ -1,4 +1,4 @@
-import { IExecuteFunctions, INodeProperties } from 'n8n-workflow';
+import { IExecuteFunctions, INodeProperties, NodeOperationError } from 'n8n-workflow';
 import { createParameterWithDisplayOptions } from '../shared/SharedParameters';
 import { LinkedApiOperation } from '../shared/LinkedApiOperation';
 import { AVAILABLE_ACTION } from '../shared/AvailableActions';
@@ -27,15 +27,21 @@ export class PollConversations extends LinkedApiOperation {
 	};
 	requestBody = (context: IExecuteFunctions): Record<string, any> | undefined => {
 		const conversationsJson = this.stringParameter(context, 'conversations');
+		let conversations: unknown;
 		try {
-			const conversations = JSON.parse(conversationsJson);
-			// Validate that it's an array
-			if (!Array.isArray(conversations)) {
-				throw new Error('Conversations must be an array');
-			}
-			return conversations;
+			conversations = JSON.parse(conversationsJson);
 		} catch (error) {
-			throw new Error(`Invalid JSON format for conversations: ${error.message}`);
+			throw new NodeOperationError(
+				context.getNode(),
+				`Invalid JSON format for conversations: ${(error as Error).message}`,
+				{ itemIndex: this.itemIndex },
+			);
 		}
+		if (!Array.isArray(conversations)) {
+			throw new NodeOperationError(context.getNode(), 'Conversations must be an array', {
+				itemIndex: this.itemIndex,
+			});
+		}
+		return conversations;
 	};
 }

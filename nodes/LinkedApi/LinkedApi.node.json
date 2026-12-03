@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-linked-api",
+	"node": "n8n-nodes-linked-api.linkedApi",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Sales", "Marketing & Content", "Communication", "Analytics"],

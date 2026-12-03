@@ -1,4 +1,4 @@
-import { IExecuteFunctions, NodeApiError } from 'n8n-workflow';
+import { IExecuteFunctions, JsonObject, NodeApiError } from 'n8n-workflow';
 
 import { LinkedApiOperation } from './LinkedApiOperation';
 
@@ -31,12 +31,14 @@ export abstract class AdminLinkedApiOperation extends LinkedApiOperation {
 			);
 			return response.result ?? response;
 		} catch (error: any) {
-			const apiError = error.response?.data?.error;
+			const responseData = error.context?.data ?? error.response?.data;
+			const apiError = responseData?.error;
 			if (apiError) {
 				const type = apiError.type || 'LinkedApiError';
-				const message = apiError.message || JSON.stringify(error.response.data);
-				throw new NodeApiError(context.getNode(), error, {
+				const message = apiError.message || JSON.stringify(responseData);
+				throw new NodeApiError(context.getNode(), responseData as JsonObject, {
 					message: `${type}: ${message}`,
+					httpCode: error.httpCode ?? error.response?.status?.toString(),
 					itemIndex: this.itemIndex,
 				});
 			}

@@ -8,7 +8,7 @@ import {
 export class LinkedApi implements ICredentialType {
 	name = 'linkedApi';
 	displayName = 'Linked API';
-	icon = 'file:linked-api-light.svg' as const;
+	icon = { light: 'file:linked-api-light.svg', dark: 'file:linked-api-dark.svg' } as const;
 	documentationUrl = 'https://linkedapi.io/integrations/n8n/creating-credential/';
 
 	properties: INodeProperties[] = [

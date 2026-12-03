@@ -411,152 +411,152 @@ export const availableSalesNavigatorOperations: INodeProperties = {
 			name: 'Fetch Company in Sales Navigator',
 			value: AVAILABLE_ACTION.nvFetchCompany,
 			description: 'Fetch detailed information about a company in Sales Navigator',
-			action: 'Fetch company in Sales Navigator',
+			action: 'Fetch company in sales navigator',
 		},
 		{
 			name: 'Fetch Person in Sales Navigator',
 			value: AVAILABLE_ACTION.nvFetchPerson,
 			description: 'Fetch detailed information about a person in Sales Navigator',
-			action: 'Fetch person in Sales Navigator',
+			action: 'Fetch person in sales navigator',
 		},
 		{
 			name: 'Save Lead in Sales Navigator',
 			value: AVAILABLE_ACTION.nvSaveLead,
 			description: 'Save Lead in Sales Navigator (Plus required)',
-			action: 'Save lead in Sales Navigator',
+			action: 'Save lead in sales navigator',
 		},
 		{
 			name: 'Unsave Lead in Sales Navigator',
 			value: AVAILABLE_ACTION.nvUnsaveLead,
 			description: 'Unsave Lead in Sales Navigator (Plus required)',
-			action: 'Unsave lead in Sales Navigator',
+			action: 'Unsave lead in sales navigator',
 		},
 		{
 			name: 'Save Account in Sales Navigator',
 			value: AVAILABLE_ACTION.nvSaveAccount,
 			description: 'Save Account in Sales Navigator (Plus required)',
-			action: 'Save account in Sales Navigator',
+			action: 'Save account in sales navigator',
 		},
 		{
 			name: 'Unsave Account in Sales Navigator',
 			value: AVAILABLE_ACTION.nvUnsaveAccount,
 			description: 'Unsave Account in Sales Navigator (Plus required)',
-			action: 'Unsave account in Sales Navigator',
+			action: 'Unsave account in sales navigator',
 		},
 		{
 			name: 'Retrieve List Leads in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRetrieveListLeads,
 			description: 'Retrieve list leads from an owned Sales Navigator list. Plus required.',
-			action: 'Retrieve list leads in Sales Navigator',
+			action: 'Retrieve list leads in sales navigator',
 		},
 		{
 			name: 'Retrieve List Accounts in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRetrieveListAccounts,
 			description: 'Retrieve list accounts from an owned Sales Navigator list. Plus required.',
-			action: 'Retrieve list accounts in Sales Navigator',
+			action: 'Retrieve list accounts in sales navigator',
 		},
 		{
 			name: 'Remove Lead from List in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRemoveLeadFromList,
 			description:
 				'Remove a lead from exactly one owned custom list, keeping it saved and in its other lists. Repeating an absent membership succeeds. Plus required.',
-			action: 'Remove lead from list in Sales Navigator',
+			action: 'Remove lead from list in sales navigator',
 		},
 		{
 			name: 'Remove Account from List in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRemoveAccountFromList,
 			description:
 				'Remove an account from exactly one owned custom list, keeping it saved even after its last list. Repeating an absent membership succeeds. Plus required.',
-			action: 'Remove account from list in Sales Navigator',
+			action: 'Remove account from list in sales navigator',
 		},
 		{
 			name: 'Rename List in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRenameList,
 			description:
 				'Rename an owned custom list. Trimmed name: 1–75 characters, no line breaks. Same name succeeds; duplicates return listAlreadyExists and system lists return listNotRenamable. Plus required.',
-			action: 'Rename list in Sales Navigator',
+			action: 'Rename list in sales navigator',
 		},
 		{
 			name: 'Retrieve Saved Searches in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRetrieveSavedSearches,
 			description: 'Retrieve owned saved searches of the requested type. Plus required.',
-			action: 'Retrieve saved searches in Sales Navigator',
+			action: 'Retrieve saved searches in sales navigator',
 		},
 		{
 			name: 'Create Saved Search in Sales Navigator',
 			value: AVAILABLE_ACTION.nvCreateSavedSearch,
 			description:
 				'Save a Sales Navigator search URL matching the requested type, optionally under a name. Returns its ID, name, type and URL. Plus required.',
-			action: 'Create saved search in Sales Navigator',
+			action: 'Create saved search in sales navigator',
 		},
 		{
 			name: 'Delete Saved Search in Sales Navigator',
 			value: AVAILABLE_ACTION.nvDeleteSavedSearch,
 			description:
 				'Delete an owned saved search by its string ID. An absent search returns savedSearchNotFound. Plus required.',
-			action: 'Delete saved search in Sales Navigator',
+			action: 'Delete saved search in sales navigator',
 		},
 		{
 			name: 'Create List in Sales Navigator',
 			value: AVAILABLE_ACTION.nvCreateList,
 			description: 'Create an owned Sales Navigator list (Plus required)',
-			action: 'Create list in Sales Navigator',
+			action: 'Create list in sales navigator',
 		},
 		{
 			name: 'Delete List in Sales Navigator',
 			value: AVAILABLE_ACTION.nvDeleteList,
 			description: 'Delete an owned Sales Navigator list (Plus required)',
-			action: 'Delete list in Sales Navigator',
+			action: 'Delete list in sales navigator',
 		},
 		{
 			name: 'Retrieve Lists in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRetrieveLists,
 			description: 'Retrieve Lists in Sales Navigator (Plus required)',
-			action: 'Retrieve lists in Sales Navigator',
+			action: 'Retrieve lists in sales navigator',
 		},
 		{
 			name: 'Retrieve Alerts in Sales Navigator',
 			value: AVAILABLE_ACTION.nvRetrieveAlerts,
 			description: 'Retrieve lead and account alerts from Sales Navigator',
-			action: 'Retrieve alerts in Sales Navigator',
+			action: 'Retrieve alerts in sales navigator',
 		},
 		{
 			name: 'Search Companies in Sales Navigator',
 			value: AVAILABLE_ACTION.nvSearchCompanies,
 			description: 'Search for companies in Sales Navigator',
-			action: 'Search companies in Sales Navigator',
+			action: 'Search companies in sales navigator',
 		},
 		{
 			name: 'Search People in Sales Navigator',
 			value: AVAILABLE_ACTION.nvSearchPeople,
 			description: 'Search for people in Sales Navigator',
-			action: 'Search people in Sales Navigator',
+			action: 'Search people in sales navigator',
 		},
 		{
 			name: 'Send Message in Sales Navigator',
 			value: AVAILABLE_ACTION.nvSendMessage,
 			description: 'Send a message to a person in Sales Navigator',
-			action: 'Send message in Sales Navigator',
+			action: 'Send message in sales navigator',
 		},
 		{
 			name: 'Sync Conversation in Sales Navigator',
 			value: AVAILABLE_ACTION.nvSyncConversation,
 			description:
 				"Load a person's earlier Sales Navigator message history. Run once per person – not on every workflow run; to catch new replies use Sync Inbox in Sales Navigator once and Poll Inbox.",
-			action: 'Sync conversation in Sales Navigator',
+			action: 'Sync conversation in sales navigator',
 		},
 		{
 			name: 'Sync Inbox in Sales Navigator',
 			value: AVAILABLE_ACTION.nvSyncInbox,
 			description:
 				'Recommended way to watch incoming Sales Navigator messages: enable whole-inbox monitoring in Sales Navigator so every incoming conversation can be polled',
-			action: 'Sync inbox in Sales Navigator',
+			action: 'Sync inbox in sales navigator',
 		},
 		{
 			name: 'Manage Conversation in Sales Navigator',
 			value: AVAILABLE_ACTION.nvManageConversation,
 			description: 'Archive or unarchive a conversation thread by thread ID via Sales Navigator',
-			action: 'Manage conversation in Sales Navigator',
+			action: 'Manage conversation in sales navigator',
 		},
 	],
 };
@@ -794,74 +794,74 @@ export const availableRecruiterLiteOperations: INodeProperties = {
 	displayOptions: { show: { resource: ['recruiterLite'] } },
 	options: [
 		{
-			name: 'Search People in Recruiter Lite',
-			value: 'rcSearchPeople',
+			name: 'Archive Project in Recruiter Lite',
+			value: 'rcArchiveProject',
 			description:
-				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Provide term, a nonempty filter, or customSearchUrl. customSearchUrl cannot be combined with term or filter. Filters alone are accepted. Scope fields and false booleans alone are not search criteria.",
-			action: 'Search people in Recruiter Lite',
-		},
-		{
-			name: 'Fetch Person in Recruiter Lite',
-			value: 'rcFetchPerson',
-			description:
-				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Fetch Person.",
-			action: 'Fetch person in Recruiter Lite',
-		},
-		{
-			name: 'Retrieve Projects in Recruiter Lite',
-			value: 'rcRetrieveProjects',
-			description:
-				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Retrieve Projects.",
-			action: 'Retrieve projects in Recruiter Lite',
-		},
-		{
-			name: 'Retrieve Project Candidates in Recruiter Lite',
-			value: 'rcRetrieveProjectCandidates',
-			description:
-				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Retrieve Project Candidates.",
-			action: 'Retrieve project candidates in Recruiter Lite',
-		},
-		{
-			name: 'Save to Project in Recruiter Lite',
-			value: 'rcSaveToProject',
-			description:
-				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Save to Project.",
-			action: 'Save to project in Recruiter Lite',
+				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Archive Project.",
+			action: 'Archive project in recruiter lite',
 		},
 		{
 			name: 'Create Project in Recruiter Lite',
 			value: 'rcCreateProject',
 			description:
 				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Create Project. Creation is not idempotent: after a failure, check your projects before creating again (a duplicate can only be archived).",
-			action: 'Create project in Recruiter Lite',
+			action: 'Create project in recruiter lite',
+		},
+		{
+			name: 'Fetch Person in Recruiter Lite',
+			value: 'rcFetchPerson',
+			description:
+				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Fetch Person.",
+			action: 'Fetch person in recruiter lite',
 		},
 		{
 			name: 'Rename Project in Recruiter Lite',
 			value: 'rcRenameProject',
 			description:
 				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Rename Project.",
-			action: 'Rename project in Recruiter Lite',
+			action: 'Rename project in recruiter lite',
 		},
 		{
-			name: 'Archive Project in Recruiter Lite',
-			value: 'rcArchiveProject',
+			name: 'Retrieve Project Candidates in Recruiter Lite',
+			value: 'rcRetrieveProjectCandidates',
 			description:
-				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Archive Project.",
-			action: 'Archive project in Recruiter Lite',
+				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Retrieve Project Candidates.",
+			action: 'Retrieve project candidates in recruiter lite',
+		},
+		{
+			name: 'Retrieve Projects in Recruiter Lite',
+			value: 'rcRetrieveProjects',
+			description:
+				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Retrieve Projects.",
+			action: 'Retrieve projects in recruiter lite',
+		},
+		{
+			name: 'Save to Project in Recruiter Lite',
+			value: 'rcSaveToProject',
+			description:
+				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Save to Project.",
+			action: 'Save to project in recruiter lite',
+		},
+		{
+			name: 'Search People in Recruiter Lite',
+			value: 'rcSearchPeople',
+			description:
+				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Provide term, a nonempty filter, or customSearchUrl. customSearchUrl cannot be combined with term or filter. Filters alone are accepted. Scope fields and false booleans alone are not search criteria.",
+			action: 'Search people in recruiter lite',
 		},
 		{
 			name: 'Send Message in Recruiter Lite',
 			value: 'rcSendMessage',
 			description:
 				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. New InMail requires personUrl, subject (1–200 characters, one line) and text (1–1900 characters). Reply with threadId and text only, without personUrl or subject. A paid InMail credit is spent only when allowPaidCredit is true. Turn on Allow Paid Credit only when the user has explicitly approved spending a paid InMail credit on this message; on inMailCreditRequired, ask the user instead of retrying with Allow Paid Credit on. After an unexpectedError, check the conversation before sending again.",
-			action: 'Send message in Recruiter Lite',
+			action: 'Send message in recruiter lite',
 		},
 		{
 			name: 'Sync Inbox in Recruiter Lite',
 			value: 'rcSyncInbox',
 			description:
 				"Requires a LinkedIn Recruiter Lite seat and Linked API's Plus plan. Enable whole-inbox monitoring; poll messages with type rc.",
-			action: 'Sync inbox in Recruiter Lite',
+			action: 'Sync inbox in recruiter lite',
 		},
 	],
 	default: 'rcSearchPeople',

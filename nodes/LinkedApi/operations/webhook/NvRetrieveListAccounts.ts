@@ -18,7 +18,7 @@ export class NvRetrieveListAccounts extends SalesNavigatorLinkedApiOperation {
 			displayName: 'Limit',
 			name: 'limit',
 			type: 'number',
-			default: 25,
+			default: 50,
 			description: 'Max number of results to return',
 			typeOptions: {
 				minValue: 1,

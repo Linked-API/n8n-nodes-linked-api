@@ -153,13 +153,13 @@ export const companySizesParameter: INodeProperties = {
 	// eslint-disable-next-line n8n-nodes-base/node-param-multi-options-type-unsorted-items
 	options: [
 		{ name: '1-10', value: '1-10' },
-		{ name: '11-50', value: '11-50' },
-		{ name: '51-200', value: '51-200' },
-		{ name: '201-500', value: '201-500' },
-		{ name: '501-1000', value: '501-1000' },
-		{ name: '1001-5000', value: '1001-5000' },
-		{ name: '5001-10000', value: '5001-10000' },
 		{ name: '10001+', value: '10001+' },
+		{ name: '1001-5000', value: '1001-5000' },
+		{ name: '11-50', value: '11-50' },
+		{ name: '201-500', value: '201-500' },
+		{ name: '5001-10000', value: '5001-10000' },
+		{ name: '501-1000', value: '501-1000' },
+		{ name: '51-200', value: '51-200' },
 	],
 	description: 'Filter by company size (employee count)',
 };
@@ -225,18 +225,18 @@ export const annualRevenueMinParameter: INodeProperties = {
 	type: 'options',
 	default: '',
 	options: [
-		{ name: 'Not Set', value: '' },
 		{ name: '0', value: '0' },
 		{ name: '0.5', value: '0.5' },
 		{ name: '1', value: '1' },
-		{ name: '2.5', value: '2.5' },
-		{ name: '5', value: '5' },
 		{ name: '10', value: '10' },
-		{ name: '20', value: '20' },
-		{ name: '50', value: '50' },
 		{ name: '100', value: '100' },
-		{ name: '500', value: '500' },
 		{ name: '1000', value: '1000' },
+		{ name: '2.5', value: '2.5' },
+		{ name: '20', value: '20' },
+		{ name: '5', value: '5' },
+		{ name: '50', value: '50' },
+		{ name: '500', value: '500' },
+		{ name: 'Not Set', value: '' },
 	],
 	description: 'Minimum annual revenue in million USD',
 };
@@ -247,18 +247,18 @@ export const annualRevenueMaxParameter: INodeProperties = {
 	type: 'options',
 	default: '',
 	options: [
-		{ name: 'Not Set', value: '' },
 		{ name: '0.5', value: '0.5' },
 		{ name: '1', value: '1' },
-		{ name: '2.5', value: '2.5' },
-		{ name: '5', value: '5' },
 		{ name: '10', value: '10' },
-		{ name: '20', value: '20' },
-		{ name: '50', value: '50' },
 		{ name: '100', value: '100' },
-		{ name: '500', value: '500' },
 		{ name: '1000', value: '1000' },
 		{ name: '1000+', value: '1000+' },
+		{ name: '2.5', value: '2.5' },
+		{ name: '20', value: '20' },
+		{ name: '5', value: '5' },
+		{ name: '50', value: '50' },
+		{ name: '500', value: '500' },
+		{ name: 'Not Set', value: '' },
 	],
 	description: 'Maximum annual revenue in million USD',
 };
@@ -284,7 +284,7 @@ export const limitParameter: INodeProperties = {
 	typeOptions: {
 		minValue: 1,
 	},
-	default: 10,
+	default: 50,
 	description: 'Max number of results to return',
 };
 
@@ -421,17 +421,17 @@ export const sendMessageManageOperationParameter: INodeProperties = {
 	description:
 		'Optionally manage the conversation right after the message is sent. Acts on the same thread, so no thread ID is needed.',
 	options: [
-		{ name: 'None', value: '' },
 		{ name: 'Archive', value: 'archive', description: 'Archive the conversation thread' },
-		{ name: 'Unarchive', value: 'unarchive', description: 'Unarchive the conversation thread' },
+		{ name: 'Mute', value: 'mute', description: 'Mute the conversation thread' },
+		{ name: 'None', value: '' },
 		{ name: 'Star', value: 'star', description: 'Star the conversation thread' },
+		{ name: 'Unarchive', value: 'unarchive', description: 'Unarchive the conversation thread' },
+		{ name: 'Unmute', value: 'unmute', description: 'Unmute the conversation thread' },
 		{
 			name: 'Unstar',
 			value: 'unstar',
 			description: 'Remove the star from the conversation thread',
 		},
-		{ name: 'Mute', value: 'mute', description: 'Mute the conversation thread' },
-		{ name: 'Unmute', value: 'unmute', description: 'Unmute the conversation thread' },
 	],
 };
 
@@ -448,9 +448,9 @@ export const manageConversationOperationParameter: INodeProperties = {
 			description: 'Archive the conversation thread',
 		},
 		{
-			name: 'Unarchive',
-			value: 'unarchive',
-			description: 'Unarchive the conversation thread',
+			name: 'Mute',
+			value: 'mute',
+			description: 'Mute the conversation thread',
 		},
 		{
 			name: 'Star',
@@ -458,19 +458,19 @@ export const manageConversationOperationParameter: INodeProperties = {
 			description: 'Star the conversation thread',
 		},
 		{
-			name: 'Unstar',
-			value: 'unstar',
-			description: 'Remove the star from the conversation thread',
-		},
-		{
-			name: 'Mute',
-			value: 'mute',
-			description: 'Mute the conversation thread',
+			name: 'Unarchive',
+			value: 'unarchive',
+			description: 'Unarchive the conversation thread',
 		},
 		{
 			name: 'Unmute',
 			value: 'unmute',
 			description: 'Unmute the conversation thread',
+		},
+		{
+			name: 'Unstar',
+			value: 'unstar',
+			description: 'Remove the star from the conversation thread',
 		},
 	],
 };
@@ -556,10 +556,15 @@ export const postMentionsParameter: INodeProperties = {
 		{
 			name: 'mention',
 			displayName: 'Mention',
-			// Key and Name are what every mention needs; alphabetical order would bury them under
-			// the three optional identifiers.
-			// eslint-disable-next-line n8n-nodes-base/node-param-fixed-collection-type-unsorted-items
 			values: [
+				{
+					displayName: 'Company Hashed URL',
+					name: 'companyHashedUrl',
+					type: 'string',
+					default: '',
+					placeholder: 'https://www.linkedin.com/company/ACoAAAxxxxxxxxx',
+					description: 'Hashed LinkedIn company page URL, as an alternative to the URN',
+				},
 				{
 					displayName: 'Key',
 					name: 'key',
@@ -579,15 +584,6 @@ export const postMentionsParameter: INodeProperties = {
 						'Name to find the person or company by. Always required, because LinkedIn resolves a mention through its own name suggestions.',
 				},
 				{
-					displayName: 'URN',
-					name: 'urn',
-					type: 'string',
-					default: '',
-					placeholder: 'urn:li:member:123456789',
-					description:
-						'URN of the person or company, deciding which of the offered namesakes is taken. Provide at most one identifier.',
-				},
-				{
 					displayName: 'Person Hashed URL',
 					name: 'personHashedUrl',
 					type: 'string',
@@ -596,12 +592,13 @@ export const postMentionsParameter: INodeProperties = {
 					description: 'Hashed LinkedIn profile URL, as an alternative to the URN',
 				},
 				{
-					displayName: 'Company Hashed URL',
-					name: 'companyHashedUrl',
+					displayName: 'URN',
+					name: 'urn',
 					type: 'string',
 					default: '',
-					placeholder: 'https://www.linkedin.com/company/ACoAAAxxxxxxxxx',
-					description: 'Hashed LinkedIn company page URL, as an alternative to the URN',
+					placeholder: 'urn:li:member:123456789',
+					description:
+						'URN of the person or company, deciding which of the offered namesakes is taken. Provide at most one identifier.',
 				},
 			],
 		},
@@ -655,24 +652,14 @@ export const reactionTypeParameter: INodeProperties = {
 	description: 'Type of reaction to add to the post',
 	options: [
 		{
-			name: 'Like',
-			value: 'like',
-			description: 'Standard "like"',
-		},
-		{
 			name: 'Celebrate',
 			value: 'celebrate',
 			description: 'To celebrate an achievement',
 		},
 		{
-			name: 'Support',
-			value: 'support',
-			description: 'To show support',
-		},
-		{
-			name: 'Love',
-			value: 'love',
-			description: 'To express love or admiration',
+			name: 'Funny',
+			value: 'funny',
+			description: 'To react to something humorous',
 		},
 		{
 			name: 'Insightful',
@@ -680,9 +667,19 @@ export const reactionTypeParameter: INodeProperties = {
 			description: 'To appreciate insightful content',
 		},
 		{
-			name: 'Funny',
-			value: 'funny',
-			description: 'To react to something humorous',
+			name: 'Like',
+			value: 'like',
+			description: 'Standard "like"',
+		},
+		{
+			name: 'Love',
+			value: 'love',
+			description: 'To express love or admiration',
+		},
+		{
+			name: 'Support',
+			value: 'support',
+			description: 'To show support',
 		},
 	],
 };
