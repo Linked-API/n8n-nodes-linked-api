@@ -11,6 +11,10 @@ export const AVAILABLE_ACTION = {
 	createRepost: 'createRepost',
 	endorsePersonSkill: 'endorsePersonSkill',
 	endorsePersonSkills: 'endorsePersonSkills',
+	followPerson: 'followPerson',
+	unfollowPerson: 'unfollowPerson',
+	followCompany: 'followCompany',
+	unfollowCompany: 'unfollowCompany',
 	fetchCompany: 'fetchCompany',
 	fetchPerson: 'fetchPerson',
 	fetchPost: 'fetchPost',
@@ -33,6 +37,8 @@ export const AVAILABLE_ACTION = {
 	retrievePendingRequests: 'retrievePendingRequests',
 	retrievePerformance: 'retrievePerformance',
 	retrieveSSI: 'retrieveSSI',
+	updateProfileIntro: 'updateProfileIntro',
+	updateProfileAbout: 'updateProfileAbout',
 	searchCompanies: 'searchCompanies',
 	searchPeople: 'searchPeople',
 	searchJobs: 'searchJobs',
@@ -244,6 +250,30 @@ export const availableStandardOperations: INodeProperties = {
 			action: 'Find person by email',
 		},
 		{
+			name: 'Follow Person',
+			value: AVAILABLE_ACTION.followPerson,
+			description: 'Follow a person without sending a connection request',
+			action: 'Follow person',
+		},
+		{
+			name: 'Unfollow Person',
+			value: AVAILABLE_ACTION.unfollowPerson,
+			description: 'Unfollow a person without removing the connection',
+			action: 'Unfollow person',
+		},
+		{
+			name: 'Follow Company',
+			value: AVAILABLE_ACTION.followCompany,
+			description: 'Follow a company page',
+			action: 'Follow company',
+		},
+		{
+			name: 'Unfollow Company',
+			value: AVAILABLE_ACTION.unfollowCompany,
+			description: 'Unfollow a company page',
+			action: 'Unfollow company',
+		},
+		{
 			name: 'React to Post',
 			value: AVAILABLE_ACTION.reactToPost,
 			description:
@@ -310,6 +340,19 @@ export const availableStandardOperations: INodeProperties = {
 			value: AVAILABLE_ACTION.retrieveSSI,
 			description: 'Retrieve your current Social Selling Index (SSI) score',
 			action: 'Retrieve SSI',
+		},
+		{
+			name: 'Update Profile Intro',
+			value: AVAILABLE_ACTION.updateProfileIntro,
+			description:
+				'Change the name or headline on your own profile; fields you leave out keep their values',
+			action: 'Update profile intro',
+		},
+		{
+			name: 'Update Profile About',
+			value: AVAILABLE_ACTION.updateProfileAbout,
+			description: 'Replace the About section of your own profile',
+			action: 'Update profile about',
 		},
 		{
 			name: 'Search Companies',
