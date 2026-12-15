@@ -32,6 +32,9 @@ export const AVAILABLE_ACTION = {
 	removeConnection: 'removeConnection',
 	retrieveConnections: 'retrieveConnections',
 	retrieveFeed: 'retrieveFeed',
+	retrieveSavedPosts: 'retrieveSavedPosts',
+	savePost: 'savePost',
+	unsavePost: 'unsavePost',
 	retrieveProfileViewers: 'retrieveProfileViewers',
 	retrieveInvitations: 'retrieveInvitations',
 	retrievePendingRequests: 'retrievePendingRequests',
@@ -51,7 +54,9 @@ export const AVAILABLE_ACTION = {
 	syncInbox: 'syncInbox',
 	syncNetwork: 'syncNetwork',
 	manageConversation: 'manageConversation',
+	retrieveThreads: 'retrieveThreads',
 	withdrawConnectionRequest: 'withdrawConnectionRequest',
+	withdrawConnectionRequests: 'withdrawConnectionRequests',
 	nvFetchCompany: 'nvFetchCompany',
 	rcSearchPeople: 'rcSearchPeople',
 	rcFetchPerson: 'rcFetchPerson',
@@ -306,6 +311,24 @@ export const availableStandardOperations: INodeProperties = {
 			action: 'Retrieve connections',
 		},
 		{
+			name: 'Retrieve Saved Posts',
+			value: AVAILABLE_ACTION.retrieveSavedPosts,
+			description: 'Retrieve saved posts, newest saved first',
+			action: 'Retrieve saved posts',
+		},
+		{
+			name: 'Save Post',
+			value: AVAILABLE_ACTION.savePost,
+			description: 'Save a post to the saved list',
+			action: 'Save post',
+		},
+		{
+			name: 'Unsave Post',
+			value: AVAILABLE_ACTION.unsavePost,
+			description: 'Unsave a post from the saved list',
+			action: 'Unsave post',
+		},
+		{
 			name: 'Retrieve Feed',
 			value: AVAILABLE_ACTION.retrieveFeed,
 			description: 'Retrieve posts from your personalized LinkedIn home feed',
@@ -430,10 +453,24 @@ export const availableStandardOperations: INodeProperties = {
 			action: 'Manage conversation',
 		},
 		{
+			name: 'Retrieve Threads',
+			value: AVAILABLE_ACTION.retrieveThreads,
+			description:
+				'List inbox conversations, newest activity first: Focused inbox, one-to-one conversations with members only. To load a conversation, pass its hashedUrl to Sync Conversation as Person URL.',
+			action: 'Retrieve threads',
+		},
+		{
 			name: 'Withdraw Connection Request',
 			value: AVAILABLE_ACTION.withdrawConnectionRequest,
 			description: 'Withdraw a connection request sent to a person',
 			action: 'Withdraw connection request',
+		},
+		{
+			name: 'Withdraw Connection Requests',
+			value: AVAILABLE_ACTION.withdrawConnectionRequests,
+			description:
+				'Withdraw outgoing requests, oldest matching first. Returns no data; use Retrieve pending requests to check the state afterwards. Cannot be undone; re-inviting is blocked for up to three weeks.',
+			action: 'Withdraw connection requests',
 		},
 	],
 };
