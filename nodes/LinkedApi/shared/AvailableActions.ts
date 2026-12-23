@@ -72,6 +72,7 @@ export const AVAILABLE_ACTION = {
 	nvSearchCompanies: 'nvSearchCompanies',
 	nvSearchPeople: 'nvSearchPeople',
 	nvRetrieveAlerts: 'nvRetrieveAlerts',
+	nvRetrieveThreads: 'nvRetrieveThreads',
 	nvRetrieveLists: 'nvRetrieveLists',
 	nvDeleteList: 'nvDeleteList',
 	nvCreateList: 'nvCreateList',
@@ -456,7 +457,7 @@ export const availableStandardOperations: INodeProperties = {
 			name: 'Retrieve Threads',
 			value: AVAILABLE_ACTION.retrieveThreads,
 			description:
-				'List inbox conversations, newest activity first: Focused inbox, one-to-one conversations with members only. To load a conversation, pass its hashedUrl to Sync Conversation as Person URL.',
+				'List one-to-one inbox conversations with members, newest activity first. Focused by default; Folder selects another mailbox. Can open conversations and mark them as read. Pass a Thread ID to Sync Conversation to load its history.',
 			action: 'Retrieve threads',
 		},
 		{
@@ -611,6 +612,13 @@ export const availableSalesNavigatorOperations: INodeProperties = {
 			value: AVAILABLE_ACTION.nvSearchPeople,
 			description: 'Search for people in Sales Navigator',
 			action: 'Search people in sales navigator',
+		},
+		{
+			name: 'Retrieve Threads in Sales Navigator',
+			value: AVAILABLE_ACTION.nvRetrieveThreads,
+			description:
+				"List Sales Navigator inbox conversations, newest activity first. Sales Navigator opens the newest conversation whenever the inbox loads, which marks that one as read. Pass a conversation's Hashed URL to Sync Conversation in Sales Navigator as Person URL to load its history. Requires a Sales Navigator subscription.",
+			action: 'Retrieve threads in Sales Navigator',
 		},
 		{
 			name: 'Send Message in Sales Navigator',

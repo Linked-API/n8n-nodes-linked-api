@@ -1,22 +1,42 @@
-import type { IExecuteFunctions } from 'n8n-workflow';
+import type { IExecuteFunctions, INodeProperties } from 'n8n-workflow';
 import {
 	createParameterWithDisplayOptions,
-	personUrlParameter,
+	optionalPersonUrlParameter,
+	threadIdParameter,
 	syncDaysParameter,
 } from '../../shared/SharedParameters';
 import { StandardLinkedApiOperation } from '../../shared/LinkedApiOperation';
 import { AVAILABLE_ACTION } from '../../shared/AvailableActions';
 export class SyncConversation extends StandardLinkedApiOperation {
-	operationName = AVAILABLE_ACTION.syncConversation;
+	public readonly operationName = AVAILABLE_ACTION.syncConversation;
 
-	fields = [
-		createParameterWithDisplayOptions(personUrlParameter, this.show),
+	protected readonly fields: Array<INodeProperties> = [
+		createParameterWithDisplayOptions(
+			{
+				...optionalPersonUrlParameter,
+				description:
+					'Public or hashed LinkedIn URL of the person. Provide exactly one of Person URL and Thread ID.',
+			},
+			this.show,
+		),
+		createParameterWithDisplayOptions(
+			{
+				...threadIdParameter,
+				description:
+					'Conversation identifier from Retrieve Threads or Poll Inbox, up to 58 characters. Provide exactly one of Person URL and Thread ID.',
+			},
+			this.show,
+		),
 		createParameterWithDisplayOptions(syncDaysParameter, this.show),
 	];
 
-	public body(context: IExecuteFunctions): Record<string, any> {
+	public body(context: IExecuteFunctions): Record<string, string | number> {
+		const personUrl = this.stringParameter(context, 'personUrl');
+		const threadId = context.getNodeParameter('threadId', this.itemIndex, '') as string;
+
 		return {
-			personUrl: this.stringParameter(context, 'personUrl'),
+			...(personUrl ? { personUrl } : {}),
+			...(threadId ? { threadId } : {}),
 			days: this.numberParameter(context, 'days'),
 		};
 	}
