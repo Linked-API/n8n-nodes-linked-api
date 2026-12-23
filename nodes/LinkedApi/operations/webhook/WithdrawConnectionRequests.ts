@@ -17,8 +17,8 @@ export class WithdrawConnectionRequests extends StandardLinkedApiOperation {
 			displayOptions: { show: this.show },
 		},
 		{
-			displayName: 'Limit',
-			name: 'limit',
+			displayName: 'Requests Limit',
+			name: 'requestsLimit',
 			type: 'number',
 			typeOptions: {
 				minValue: 1,
@@ -27,7 +27,6 @@ export class WithdrawConnectionRequests extends StandardLinkedApiOperation {
 				numberPrecision: 0,
 			},
 			default: 20,
-			// eslint-disable-next-line n8n-nodes-base/node-param-description-wrong-for-limit -- The limit bounds withdrawals; the action returns no results.
 			description: 'Maximum number of requests to withdraw (1-50, default 20)',
 			displayOptions: { show: this.show },
 		},
@@ -38,7 +37,7 @@ export class WithdrawConnectionRequests extends StandardLinkedApiOperation {
 
 		return {
 			...(olderThan ? { olderThan } : {}),
-			limit: this.numberParameter(context, 'limit'),
+			limit: this.numberParameter(context, 'requestsLimit'),
 		};
 	}
 }
